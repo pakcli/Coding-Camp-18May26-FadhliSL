@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Note Board</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar (Frame with raised 3D panel) -->
+    <nav class="navbar raised">
+        <div class="navbar-left">
+            <h1 class="app-title">⚡ Quick Note Board</h1>
+            <div class="navbar-greeting">
+                <div class="greeting-text" id="greetingText">Good morning, Friend! 👷</div>
+                <div class="datetime-text" id="datetimeText">Thursday, 21 May 2026 — 09:41</div>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="icon-btn raised" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">☀️</span>
+            </button>
+            <button class="icon-btn raised" id="settingsBtn" aria-label="Settings">⚙️</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Grid -->
+    <div class="main-grid">
+        <!-- Pomodoro Timer Section (Frame with raised 3D panel) -->
+        <section class="pomodoro-section raised">
+            <h2 class="section-header">⏱ POMODORO TIMER</h2>
+            
+            <!-- Button Row (in frame) -->
+            <div class="timer-controls">
+                <button class="timer-btn raised" id="startBtn" title="Start">▶</button>
+                <button class="timer-btn raised" id="stopBtn" title="Stop">⏹</button>
+                <button class="timer-btn raised" id="resetBtn" title="Reset">↻</button>
+            </div>
+
+            <!-- Screen (sunken) with Countdown Display -->
+            <div class="timer-display sunken" id="timerDisplay">25:00</div>
+        </section>
+
+        <!-- To-Do List Section (Frame with raised 3D panel) -->
+        <section class="todo-section raised">
+            <h2 class="section-header">✅ TO-DO LIST</h2>
+            
+            <!-- Task Input -->
+            <div class="task-input-wrapper">
+                <textarea 
+                    class="task-input sunken" 
+                    id="taskInput" 
+                    placeholder="Add tasks here..."
+                    rows="1"
+                ></textarea>
+                <button class="add-btn raised" id="addTaskBtn" aria-label="Add task">+</button>
+            </div>
+
+            <!-- Toolbar Controls -->
+            <div class="todo-controls">
+                <div class="sort-wrapper">
+                    <select class="sort-dropdown raised" id="sortDropdown">
+                        <option value="latest">Latest Added</option>
+                        <option value="oldest">Oldest Added</option>
+                        <option value="a-z">A - Z</option>
+                        <option value="z-a">Z - A</option>
+                        <option value="recent-done">Recently Done</option>
+                        <option value="oldest-done">Oldest Done</option>
+                    </select>
+                </div>
+                <button class="filter-toggle raised" id="filterToggle">
+                    <span>Belum Only</span>
+                    <span class="filter-icon">🔲</span>
+                </button>
+            </div>
+
+            <!-- Container Screen (sunken) with Task List -->
+            <div class="task-list-container sunken">
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be inserted here dynamically -->
+                    <!-- Each task row has a border line separating it -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Quick Links Section (Frame with raised 3D panel) -->
+    <section class="links-section raised">
+        <div class="links-header">
+            <h2 class="section-header">🔗 QUICK LINKS</h2>
+            <div class="sort-wrapper">
+                <select class="sort-dropdown raised" id="linksSortDropdown">
+                    <option value="a-z">Sort A-Z</option>
+                    <option value="z-a">Sort Z-A</option>
+                    <option value="latest">Latest Added</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Link Input (in frame) -->
+        <div class="link-input-wrapper">
+            <input type="text" class="link-name-input sunken" id="linkNameInput" placeholder="Link name...">
+            <input type="url" class="link-url-input sunken" id="linkUrlInput" placeholder="https://...">
+            <button class="add-btn raised" id="addLinkBtn">Add</button>
+        </div>
+
+        <!-- Container Screen (sunken) with Links Display -->
+        <div class="links-container sunken">
+            <div class="links-display" id="linksDisplay">
+                <!-- Links will be inserted here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- First Visit Popup -->
+    <div class="modal-overlay" id="welcomeModal">
+        <div class="modal-content raised welcome-modal">
+            <h2 class="modal-title">🏗️ Welcome!</h2>
+            <p class="modal-text">What's your name?</p>
+            <input type="text" class="modal-input sunken" id="nameInput" placeholder="Enter your name...">
+            <div class="error-message" id="nameError">Name cannot be empty!</div>
+            <button class="modal-btn raised primary-btn" id="welcomeSubmitBtn">Let's Go!</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content raised settings-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">⚙️ Settings</h2>
+                <button class="close-btn" id="closeSettingsBtn">✕</button>
+            </div>
+            
+            <div class="settings-section">
+                <h3 class="settings-subtitle">👤 Your Name</h3>
+                <input type="text" class="modal-input sunken" id="settingsNameInput" placeholder="Your name...">
+                <div class="button-group">
+                    <button class="modal-btn raised" id="saveNameBtn">Save</button>
+                    <button class="modal-btn raised" id="cancelNameBtn">Cancel</button>
+                </div>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <div class="settings-section">
+                <h3 class="settings-subtitle">🗑️ Clear To-Do Data</h3>
+                <button class="modal-btn raised danger-btn" id="clearTasksBtn">Clear Tasks</button>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-subtitle">🔗 Clear Links Data</h3>
+                <button class="modal-btn raised danger-btn" id="clearLinksBtn">Clear Links</button>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <div class="settings-section">
+                <h3 class="settings-subtitle">⚠️ Reset Everything</h3>
+                <p class="settings-description">Clears all data & restarts</p>
+                <button class="modal-btn raised danger-btn" id="resetAppBtn">Reset App</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Duplicate Warning Modal -->
+    <div class="modal-overlay" id="duplicateModal">
+        <div class="modal-content raised duplicate-modal">
+            <h2 class="modal-title">⚠️ Duplicate Found!</h2>
+            <p class="modal-text">These tasks already exist:</p>
+            <ul class="duplicate-list" id="duplicateList">
+                <!-- Duplicate items will be inserted here dynamically -->
+            </ul>
+            <div class="button-group">
+                <button class="modal-btn raised primary-btn" id="skipDuplicatesBtn">Skip Duplicates</button>
+                <button class="modal-btn raised" id="cancelDuplicatesBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
